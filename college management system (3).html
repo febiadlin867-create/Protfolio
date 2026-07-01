@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Veridian University — Shaping Tomorrow's Leaders</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy-mid: #163B6B;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F8F4EC;
+    --text: #1A1A2E;
+    --text-muted: #556080;
+    --white: #FFFFFF;
+    --border: #D8D2C2;
+    --card-radius: 12px;
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+
+  /* ── NAV ── */
+  .navbar {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(11,37,69,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; color: var(--navy);
+  }
+  .nav-brand-text { color: var(--white); font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+  .nav-brand-text span { color: var(--gold-light); }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 6px;
+    transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--gold-light); background: rgba(255,255,255,0.08); }
+  .nav-cta {
+    background: var(--gold) !important; color: var(--navy) !important;
+    font-weight: 600 !important; padding: 8px 20px !important; border-radius: 8px !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+  @media (max-width: 820px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--navy); padding: 16px 24px 24px; gap: 4px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: url('https://picsum.photos/seed/campus1/1600/900') center/cover no-repeat;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(11,37,69,0.88) 0%, rgba(22,59,107,0.72) 60%, rgba(11,37,69,0.55) 100%);
+  }
+  .hero-content { position: relative; text-align: center; padding: 0 20px; max-width: 860px; }
+  .hero-eyebrow {
+    display: inline-block;
+    border: 1px solid var(--gold); color: var(--gold-light);
+    font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 20px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px); font-weight: 900; line-height: 1.05;
+    color: var(--white); margin-bottom: 20px; letter-spacing: -1px;
+  }
+  .hero-title em { color: var(--gold-light); font-style: normal; }
+  .hero-sub { font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.82); line-height: 1.6; margin-bottom: 44px; font-weight: 300; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 15px 36px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: var(--transition); display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 14px 36px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.5); cursor: pointer;
+    transition: var(--transition); display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-2px); }
+  .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); text-align: center; }
+  .hero-scroll span { display: block; width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold-light), transparent); margin: 0 auto 10px; }
+  .hero-scroll p { color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5%; }
+  .section-label { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
+  .section-sub { font-size: 17px; color: var(--text-muted); line-height: 1.7; max-width: 600px; }
+  .section-header { margin-bottom: 60px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-img { position: relative; border-radius: 16px; overflow: hidden; }
+  .about-img img { width: 100%; height: 420px; object-fit: cover; display: block; border-radius: 16px; }
+  .about-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--navy); color: var(--gold-light);
+    padding: 14px 22px; border-radius: 10px;
+    font-family: 'Playfair Display', serif; font-size: 13px;
+  }
+  .about-badge strong { display: block; font-size: 28px; font-weight: 900; }
+  .about-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .about-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text-muted); line-height: 1.5; }
+  .about-points li::before { content: ''; width: 20px; height: 20px; min-width: 20px; background: var(--gold); border-radius: 50%; margin-top: 2px; display: inline-block; }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* ── STATS ── */
+  #stats { background: var(--navy); padding: 80px 5%; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; }
+  .stat-card { background: rgba(11,37,69,0.6); padding: 44px 32px; text-align: center; transition: var(--transition); }
+  .stat-card:hover { background: rgba(22,59,107,0.9); }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 900; color: var(--gold-light); line-height: 1; margin-bottom: 10px; }
+  .stat-suffix { font-size: 30px; }
+  .stat-label { font-size: 15px; color: rgba(255,255,255,0.65); font-weight: 500; letter-spacing: 0.3px; }
+  @media (max-width: 720px) { .stats-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+
+  /* ── COURSES ── */
+  #courses { background: var(--white); }
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+  .filter-btn {
+    padding: 9px 22px; border-radius: 100px; border: 1.5px solid var(--border);
+    background: none; font-size: 14px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; transition: var(--transition);
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .course-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--card-radius); overflow: hidden;
+    transition: var(--transition); transform: translateY(0);
+    opacity: 1;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(11,37,69,0.12); border-color: var(--gold); }
+  .course-card.hidden { display: none; }
+  .course-img { height: 180px; overflow: hidden; }
+  .course-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .course-card:hover .course-img img { transform: scale(1.05); }
+  .course-body { padding: 24px; }
+  .course-tag {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 12px;
+  }
+  .tag-eng { background: #E8F0FE; color: #1B48A6; }
+  .tag-arts { background: #FFF0E6; color: #A6400B; }
+  .tag-com { background: #E8F8EE; color: #0B6B2E; }
+  .tag-sci { background: #F3E8FF; color: #6B0BA6; }
+  .course-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .course-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+  .course-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); }
+  .course-meta strong { color: var(--navy); }
+  .course-enroll { font-size: 13px; font-weight: 600; color: var(--gold); text-decoration: none; }
+  .course-enroll:hover { color: var(--navy); }
+
+  /* ── ADMISSIONS ── */
+  #admissions { background: var(--cream); }
+  .admission-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .table-wrapper { overflow-x: auto; border-radius: var(--card-radius); border: 1px solid var(--border); }
+  .fee-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .fee-table th {
+    background: var(--navy); color: var(--white); padding: 14px 18px;
+    text-align: left; font-weight: 600; font-size: 13px; letter-spacing: 0.3px;
+    cursor: pointer; user-select: none; white-space: nowrap;
+  }
+  .fee-table th:hover { background: var(--navy-mid); }
+  .fee-table th .sort-icon { margin-left: 6px; opacity: 0.5; }
+  .fee-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .fee-table tr:nth-child(even) td { background: #F5F1E8; }
+  .fee-table tr:hover td { background: #EDE7D4; }
+  .fee-table tr:last-child td { border-bottom: none; }
+  .seats-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  }
+  .seats-low { background: #FDECEA; color: #A32D2D; }
+  .seats-med { background: #FFF3E0; color: #854F0B; }
+  .seats-high { background: #E8F5E9; color: #2E6B2E; }
+  .admission-form-card { background: var(--white); border-radius: var(--card-radius); border: 1px solid var(--border); padding: 36px; }
+  .admission-form-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 8px; }
+  .admission-form-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text);
+    background: var(--white); transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group .field-error { color: #A32D2D; font-size: 12px; margin-top: 4px; display: none; }
+  .form-group.has-error input, .form-group.has-error select, .form-group.has-error textarea { border-color: #A32D2D; }
+  .form-group.has-error .field-error { display: block; }
+  @media (max-width: 820px) { .admission-layout { grid-template-columns: 1fr; } }
+
+  /* ── FACILITIES ── */
+  #facilities { background: var(--white); }
+  .facilities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .facility-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: var(--card-radius); padding: 36px 28px;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s; cursor: default;
+  }
+  .facility-card:hover {
+    transform: scale(1.04) translateY(-4px);
+    box-shadow: 0 16px 40px rgba(11,37,69,0.14);
+    background: var(--navy);
+  }
+  .facility-icon { font-size: 44px; margin-bottom: 18px; display: block; transition: transform 0.3s; }
+  .facility-card:hover .facility-icon { transform: scale(1.15); }
+  .facility-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; transition: color 0.3s; }
+  .facility-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; transition: color 0.3s; }
+  .facility-card:hover .facility-name, .facility-card:hover .facility-desc { color: rgba(255,255,255,0.85); }
+  .facility-card:hover .facility-name { color: var(--gold-light); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--navy); padding: 100px 5%; }
+  #gallery .section-title { color: var(--white); }
+  #gallery .section-label { color: var(--gold); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .gallery-item { position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; }
+  .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; min-height: 200px; transition: transform 0.4s, filter 0.4s; display: block; }
+  .gallery-item:hover img { transform: scale(1.06); filter: brightness(0.75); }
+  .gallery-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s; color: var(--white);
+    font-size: 36px; pointer-events: none;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(11,37,69,0.85), transparent);
+    color: var(--white); padding: 20px 16px 12px;
+    font-size: 13px; font-weight: 500;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+  @media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery-item:nth-child(1) { grid-column: 1; } }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 9000;
+    background: rgba(11,37,69,0.95); align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { position: relative; max-width: 90vw; max-height: 90vh; }
+  .lightbox-inner img { max-width: 100%; max-height: 85vh; border-radius: 8px; object-fit: contain; display: block; }
+  .lightbox-close {
+    position: absolute; top: -44px; right: 0;
+    background: none; border: none; color: var(--white); font-size: 32px; cursor: pointer;
+    width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.15); }
+  .lightbox-caption { text-align: center; color: rgba(255,255,255,0.7); font-size: 14px; margin-top: 14px; }
+  .lightbox-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.12); border: none; color: var(--white);
+    width: 48px; height: 48px; border-radius: 50%; font-size: 22px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox-nav:hover { background: rgba(255,255,255,0.25); }
+  .lightbox-prev { left: -64px; }
+  .lightbox-next { right: -64px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 24px; }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 28px; }
+  .contact-icon {
+    width: 48px; height: 48px; min-width: 48px;
+    background: var(--cream); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .contact-item-text strong { display: block; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .contact-item-text span { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+  .map-placeholder {
+    width: 100%; height: 280px; background: var(--cream); border-radius: 12px;
+    border: 1px solid var(--border); overflow: hidden; position: relative; margin-top: 28px;
+  }
+  .map-placeholder iframe { width: 100%; height: 100%; border: none; }
+  .contact-form { background: var(--cream); padding: 40px; border-radius: var(--card-radius); border: 1px solid var(--border); }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-success { display: none; background: #E8F5E9; border: 1px solid #A5D6A7; color: #2E6B2E; padding: 14px 18px; border-radius: 8px; font-size: 14px; margin-bottom: 18px; }
+  @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); padding: 64px 5% 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-col h4 { color: var(--gold-light); font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 13px; }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 16px; transition: background 0.2s;
+  }
+  .footer-socials a:hover { background: var(--gold); color: var(--navy); }
+  @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 12px; } }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 8000; background: rgba(11,37,69,0.7); align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 16px; padding: 40px; max-width: 500px; width: 90%; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: var(--cream); border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-mark">V</div>
+    <span class="nav-brand-text">Veridian <span>University</span></span>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#admissions" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 1952 — 72 Years of Excellence</div>
+    <h1 class="hero-title">Where <em>Curious</em> Minds Become <em>Great</em> Leaders</h1>
+    <p class="hero-sub">Veridian University offers world-class education across 60+ programs, blending rigorous academics with hands-on experience in a vibrant, inclusive campus community.</p>
+    <div class="hero-actions">
+      <a href="#admissions" class="btn-primary">Apply Now</a>
+      <a href="#courses" class="btn-outline">Explore Courses</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number" data-target="18400" data-suffix="">0</div>
+      <div class="stat-label">Total Students Enrolled</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-target="63" data-suffix="+">0</div>
+      <div class="stat-label">Courses Offered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-target="72" data-suffix="">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" data-target="94" data-suffix="%">0</div>
+      <div class="stat-label">Placement Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://picsum.photos/seed/campus10/700/500" alt="Veridian University campus building" loading="lazy" />
+      <div class="about-badge">
+        <strong>A+</strong>
+        NAAC Accredited
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">A Legacy of Learning, Innovation &amp; Impact</h2>
+      <p style="color:var(--text-muted);line-height:1.75;margin-bottom:24px;">Founded in 1952, Veridian University began as a small technical institute on the outskirts of Pune. Today it spans 240 acres of lush campus, housing 18 departments, state-of-the-art research centres, and a globally connected alumni network of over 95,000.</p>
+      <p style="color:var(--text-muted);line-height:1.75;margin-bottom:28px;">We believe education must be as dynamic as the world students will lead. Our faculty of 620 professors — many from IITs, IIMs, and global universities — bring practice and theory together in every classroom.</p>
+      <ul class="about-points">
+        <li>Ranked #4 among India's top private universities by NIRF 2024</li>
+        <li>Research partnerships with MIT, ETH Zurich, and NUS Singapore</li>
+        <li>₹28 Cr in scholarships awarded annually to deserving students</li>
+        <li>240-acre green campus with 100% Wi-Fi and solar energy coverage</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-header">
+    <div class="section-label">Academic Programmes</div>
+    <h2 class="section-title">Find Your Path</h2>
+    <p class="section-sub">From foundational sciences to cutting-edge technology — explore programs designed for the careers of tomorrow.</p>
+  </div>
+  <div class="filter-bar" role="group" aria-label="Filter courses by department">
+    <button class="filter-btn active" data-filter="all">All Programmes</button>
+    <button class="filter-btn" data-filter="engineering">Engineering</button>
+    <button class="filter-btn" data-filter="arts">Arts &amp; Humanities</button>
+    <button class="filter-btn" data-filter="commerce">Commerce &amp; Business</button>
+    <button class="filter-btn" data-filter="science">Science</button>
+  </div>
+  <div class="courses-grid" id="courses-grid">
+
+    <div class="course-card" data-category="engineering">
+      <div class="course-img"><img src="https://picsum.photos/seed/cs1/400/220" alt="Computer Science" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-eng">Engineering</span>
+        <h3 class="course-title">B.Tech Computer Science</h3>
+        <p class="course-desc">Master algorithms, AI/ML, cloud computing, and full-stack development through project-led learning.</p>
+        <div class="course-meta"><span>4 Years &bull; <strong>₹1.85L / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="engineering">
+      <div class="course-img"><img src="https://picsum.photos/seed/mech2/400/220" alt="Mechanical Engineering" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-eng">Engineering</span>
+        <h3 class="course-title">B.Tech Mechanical</h3>
+        <p class="course-desc">Thermodynamics, robotics, manufacturing systems, and sustainable engineering design.</p>
+        <div class="course-meta"><span>4 Years &bull; <strong>₹1.60L / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="engineering">
+      <div class="course-img"><img src="https://picsum.photos/seed/civil3/400/220" alt="Civil Engineering" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-eng">Engineering</span>
+        <h3 class="course-title">B.Tech Civil Engineering</h3>
+        <p class="course-desc">Structural design, GIS mapping, construction management and urban infrastructure planning.</p>
+        <div class="course-meta"><span>4 Years &bull; <strong>₹1.55L / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="arts">
+      <div class="course-img"><img src="https://picsum.photos/seed/arts4/400/220" alt="English Literature" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-arts">Arts</span>
+        <h3 class="course-title">B.A. English Literature</h3>
+        <p class="course-desc">Critical theory, creative writing, world literature, and media studies in a rich interdisciplinary setting.</p>
+        <div class="course-meta"><span>3 Years &bull; <strong>₹72K / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="arts">
+      <div class="course-img"><img src="https://picsum.photos/seed/media5/400/220" alt="Mass Communication" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-arts">Arts</span>
+        <h3 class="course-title">B.A. Mass Communication</h3>
+        <p class="course-desc">Journalism, digital media production, advertising, and public relations with industry internships.</p>
+        <div class="course-meta"><span>3 Years &bull; <strong>₹85K / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="commerce">
+      <div class="course-img"><img src="https://picsum.photos/seed/bba6/400/220" alt="BBA" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-com">Commerce</span>
+        <h3 class="course-title">BBA — General Management</h3>
+        <p class="course-desc">Marketing, finance, operations, entrepreneurship, and leadership — built for future business leaders.</p>
+        <div class="course-meta"><span>3 Years &bull; <strong>₹1.10L / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="commerce">
+      <div class="course-img"><img src="https://picsum.photos/seed/bcom7/400/220" alt="B.Com" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-com">Commerce</span>
+        <h3 class="course-title">B.Com (Hons.) Finance</h3>
+        <p class="course-desc">Accounting, taxation, financial markets, and corporate law with CA Foundation integration.</p>
+        <div class="course-meta"><span>3 Years &bull; <strong>₹80K / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="science">
+      <div class="course-img"><img src="https://picsum.photos/seed/biotech8/400/220" alt="Biotechnology" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-sci">Science</span>
+        <h3 class="course-title">B.Sc. Biotechnology</h3>
+        <p class="course-desc">Genomics, microbiology, biochemistry, and bioinformatics with ICMR-linked research labs.</p>
+        <div class="course-meta"><span>3 Years &bull; <strong>₹95K / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+    <div class="course-card" data-category="science">
+      <div class="course-img"><img src="https://picsum.photos/seed/data9/400/220" alt="Data Science" loading="lazy"/></div>
+      <div class="course-body">
+        <span class="course-tag tag-sci">Science</span>
+        <h3 class="course-title">B.Sc. Data Science &amp; AI</h3>
+        <p class="course-desc">Statistics, machine learning, Python, neural networks, and real-world industry capstone projects.</p>
+        <div class="course-meta"><span>3 Years &bull; <strong>₹1.20L / yr</strong></span><a href="#admissions" class="course-enroll">Enrol →</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions">
+  <div class="section-header">
+    <div class="section-label">Join Veridian</div>
+    <h2 class="section-title">Admissions 2025–26</h2>
+    <p class="section-sub">Transparent fee structure, merit-based scholarships, and a straightforward application process.</p>
+  </div>
+  <div class="admission-layout">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin-bottom:20px;">Fee Structure &amp; Seat Availability</h3>
+      <div class="table-wrapper">
+        <table class="fee-table" id="fee-table">
+          <thead>
+            <tr>
+              <th data-col="0" data-type="string">Course <span class="sort-icon">↕</span></th>
+              <th data-col="1" data-type="string">Duration <span class="sort-icon">↕</span></th>
+              <th data-col="2" data-type="number">Annual Fee <span class="sort-icon">↕</span></th>
+              <th data-col="3" data-type="number">Seats <span class="sort-icon">↕</span></th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>B.Tech Computer Science</td><td>4 Years</td><td>₹1,85,000</td><td>120</td><td><span class="seats-badge seats-med">Filling Fast</span></td></tr>
+            <tr><td>B.Tech Mechanical</td><td>4 Years</td><td>₹1,60,000</td><td>90</td><td><span class="seats-badge seats-high">Available</span></td></tr>
+            <tr><td>B.Tech Civil Engineering</td><td>4 Years</td><td>₹1,55,000</td><td>60</td><td><span class="seats-badge seats-high">Available</span></td></tr>
+            <tr><td>B.A. English Literature</td><td>3 Years</td><td>₹72,000</td><td>80</td><td><span class="seats-badge seats-high">Available</span></td></tr>
+            <tr><td>B.A. Mass Communication</td><td>3 Years</td><td>₹85,000</td><td>60</td><td><span class="seats-badge seats-med">Filling Fast</span></td></tr>
+            <tr><td>BBA General Management</td><td>3 Years</td><td>₹1,10,000</td><td>40</td><td><span class="seats-badge seats-low">Almost Full</span></td></tr>
+            <tr><td>B.Com Finance (Hons.)</td><td>3 Years</td><td>₹80,000</td><td>100</td><td><span class="seats-badge seats-high">Available</span></td></tr>
+            <tr><td>B.Sc. Biotechnology</td><td>3 Years</td><td>₹95,000</td><td>50</td><td><span class="seats-badge seats-med">Filling Fast</span></td></tr>
+            <tr><td>B.Sc. Data Science &amp; AI</td><td>3 Years</td><td>₹1,20,000</td><td>25</td><td><span class="seats-badge seats-low">Almost Full</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:12px;">Click any column header to sort. Fees shown are base tuition — hostel &amp; other charges are separate.</p>
+      <button class="btn-primary" onclick="document.getElementById('applyModal').classList.add('open')" style="margin-top:24px;">Apply Now — 2025 Intake Open</button>
+    </div>
+    <div class="admission-form-card">
+      <h3>Quick Inquiry</h3>
+      <p>Have questions about admissions? Drop us a message and our counsellors will respond within 24 hours.</p>
+      <div class="form-success" id="inquiry-success">✓ Thanks! We'll get back to you within 24 hours.</div>
+      <form id="inquiry-form" novalidate>
+        <div class="form-group" id="fg-name">
+          <label for="inq-name">Full Name *</label>
+          <input type="text" id="inq-name" placeholder="e.g. Priya Sharma" />
+          <div class="field-error">Please enter your name.</div>
+        </div>
+        <div class="form-group" id="fg-email">
+          <label for="inq-email">Email Address *</label>
+          <input type="email" id="inq-email" placeholder="you@email.com" />
+          <div class="field-error">Please enter a valid email address.</div>
+        </div>
+        <div class="form-group" id="fg-phone">
+          <label for="inq-phone">Phone Number</label>
+          <input type="tel" id="inq-phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group" id="fg-prog">
+          <label for="inq-prog">Programme of Interest *</label>
+          <select id="inq-prog">
+            <option value="">— Select a programme —</option>
+            <option>B.Tech Computer Science</option>
+            <option>B.Tech Mechanical</option>
+            <option>B.Tech Civil Engineering</option>
+            <option>B.A. English Literature</option>
+            <option>B.A. Mass Communication</option>
+            <option>BBA General Management</option>
+            <option>B.Com Finance (Hons.)</option>
+            <option>B.Sc. Biotechnology</option>
+            <option>B.Sc. Data Science &amp; AI</option>
+          </select>
+          <div class="field-error">Please select a programme.</div>
+        </div>
+        <div class="form-group">
+          <label for="inq-msg">Message</label>
+          <textarea id="inq-msg" rows="3" placeholder="Any specific questions about fees, scholarships, hostel…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="section-header">
+    <div class="section-label">Campus Life</div>
+    <h2 class="section-title">World-Class Facilities</h2>
+    <p class="section-sub">Everything students need to learn, grow, and thrive — all in one vibrant campus.</p>
+  </div>
+  <div class="facilities-grid">
+    <div class="facility-card">
+      <span class="facility-icon">📚</span>
+      <div class="facility-name">Central Library</div>
+      <p class="facility-desc">Over 2.4 lakh physical volumes, 18 international journal subscriptions, silent study zones, and a 24/7 digital library portal.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🔬</span>
+      <div class="facility-name">Research Labs</div>
+      <p class="facility-desc">22 cutting-edge labs — AI/ML computing clusters, biotech clean rooms, materials testing rigs, and a fabrication studio.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🏊</span>
+      <div class="facility-name">Sports Complex</div>
+      <p class="facility-desc">Olympic-pool, synthetic football turf, cricket academy, indoor badminton &amp; squash courts, and a fully equipped gymnasium.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🏠</span>
+      <div class="facility-name">Student Hostels</div>
+      <p class="facility-desc">Separate, secure hostels for boys and girls. 4,800 beds, attached bathrooms, 24-hr security, and RO drinking water.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🍽️</span>
+      <div class="facility-name">Multi-cuisine Cafeteria</div>
+      <p class="facility-desc">Three fully-operational cafeterias serving vegetarian, non-vegetarian, and vegan menus across 16 hours daily.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">📡</span>
+      <div class="facility-name">Campus-wide Wi-Fi</div>
+      <p class="facility-desc">1 Gbps fibre backbone with 800+ access points blanketing every classroom, hostel, and outdoor zone on campus.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🎭</span>
+      <div class="facility-name">Auditorium</div>
+      <p class="facility-desc">A 1,200-seat state-of-the-art auditorium with professional lighting and sound — home to Veridian's annual cultural fest.</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🏥</span>
+      <div class="facility-name">Health Centre</div>
+      <p class="facility-desc">On-campus clinic with resident doctors, 24-hr nurse station, emergency ambulance, and a mental wellness support cell.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-label">Campus Moments</div>
+    <h2 class="section-title">Life at Veridian</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6);">A glimpse into campus life — click any image to explore.</p>
+  </div>
+  <div class="gallery-grid" id="gallery-grid">
+    <div class="gallery-item" data-index="0">
+      <img src="https://picsum.photos/seed/gal1/800/500" alt="Main campus quad" loading="lazy" />
+      <div class="gallery-overlay">⊕</div>
+      <div class="gallery-caption">Main Campus Quad</div>
+    </div>
+    <div class="gallery-item" data-index="1">
+      <img src="https://picsum.photos/seed/gal2/400/300" alt="Library reading room" loading="lazy" />
+      <div class="gallery-overlay">⊕</div>
+      <div class="gallery-caption">Central Library</div>
+    </div>
+    <div class="gallery-item" data-index="2">
+      <img src="https://picsum.photos/seed/gal3/400/300" alt="Research laboratory" loading="lazy" />
+      <div class="gallery-overlay">⊕</div>
+      <div class="gallery-caption">Innovation Lab</div>
+    </div>
+    <div class="gallery-item" data-index="3">
+      <img src="https://picsum.photos/seed/gal4/400/300" alt="Sports ground" loading="lazy" />
+      <div class="gallery-overlay">⊕</div>
+      <div class="gallery-caption">Sports Ground</div>
+    </div>
+    <div class="gallery-item" data-index="4">
+      <img src="https://picsum.photos/seed/gal5/400/300" alt="Convocation ceremony" loading="lazy" />
+      <div class="gallery-overlay">⊕</div>
+      <div class="gallery-caption">Convocation 2024</div>
+    </div>
+    <div class="gallery-item" data-index="5">
+      <img src="https://picsum.photos/seed/gal6/800/400" alt="Cultural festival" loading="lazy" />
+      <div class="gallery-overlay">⊕</div>
+      <div class="gallery-caption">Veridian Fest — Rhythm &amp; Roots</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lb-close" aria-label="Close lightbox">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Previous image">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Next image">›</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-caption" id="lb-cap"></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">We'd Love to Hear from You</h2>
+    <p class="section-sub">Visit us, call, or write — our admissions and academic teams are ready to help.</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info">
+        <h3>Veridian University</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            <span>14, Knowledge Boulevard, Baner Road<br>Pune, Maharashtra — 411 045</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Admissions Helpline</strong>
+            <span>+91 20 4872 1000 (Mon–Sat, 9 AM – 6 PM)</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>admissions@veridian.edu.in<br>info@veridian.edu.in</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.3843591856757!2d73.77883431489!3d18.559133287386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf0fd0e82e8f%3A0x8c4e5d754e3a2fa2!2sBaner%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1620000000000"
+          allowfullscreen="" loading="lazy" title="Veridian University map location">
+        </iframe>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <div class="form-success" id="contact-success">✓ Message received! We'll reply within 48 hours.</div>
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group" id="cfg-name">
+            <label for="c-name">Full Name *</label>
+            <input type="text" id="c-name" placeholder="Your name" />
+            <div class="field-error">Please enter your name.</div>
+          </div>
+          <div class="form-group" id="cfg-email">
+            <label for="c-email">Email *</label>
+            <input type="email" id="c-email" placeholder="you@email.com" />
+            <div class="field-error">Enter a valid email.</div>
+          </div>
+        </div>
+        <div class="form-group" id="cfg-subject">
+          <label for="c-subject">Subject *</label>
+          <input type="text" id="c-subject" placeholder="e.g. Scholarship query" />
+          <div class="field-error">Please enter a subject.</div>
+        </div>
+        <div class="form-group" id="cfg-msg">
+          <label for="c-msg">Message *</label>
+          <textarea id="c-msg" rows="5" placeholder="How can we help you?"></textarea>
+          <div class="field-error">Please write your message.</div>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-brand" style="text-decoration:none;">
+        <div class="nav-logo-mark">V</div>
+        <span class="nav-brand-text" style="color:var(--white);">Veridian <span>University</span></span>
+      </div>
+      <p>Shaping tomorrow's leaders through rigorous academics, innovative research, and a community built on integrity and purpose.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Academics</h4>
+      <ul>
+        <li><a href="#courses">All Programmes</a></li>
+        <li><a href="#courses">Engineering</a></li>
+        <li><a href="#courses">Arts &amp; Humanities</a></li>
+        <li><a href="#courses">Commerce</a></li>
+        <li><a href="#courses">Sciences</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Campus</h4>
+      <ul>
+        <li><a href="#facilities">Library</a></li>
+        <li><a href="#facilities">Research Labs</a></li>
+        <li><a href="#facilities">Sports Complex</a></li>
+        <li><a href="#facilities">Hostels</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Admissions</h4>
+      <ul>
+        <li><a href="#admissions">Apply Now</a></li>
+        <li><a href="#admissions">Fee Structure</a></li>
+        <li><a href="#admissions">Scholarships</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#about">About Veridian</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Veridian University. All rights reserved. | A fictional institution created for educational design purposes.</p>
+    <div class="footer-socials">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Twitter">𝕏</a>
+      <a href="#" aria-label="Instagram">✦</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+    </div>
+  </div>
+</footer>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('applyModal').classList.remove('open')" aria-label="Close modal">✕</button>
+    <h3>Apply to Veridian</h3>
+    <p>Fill in your details to start your application. Our team will contact you within 48 hours.</p>
+    <div class="form-success" id="apply-success" style="display:none;">✓ Application submitted! We'll be in touch soon.</div>
+    <form id="apply-form" novalidate>
+      <div class="form-group" id="afg-name">
+        <label for="a-name">Full Name *</label>
+        <input type="text" id="a-name" placeholder="Your full name" />
+        <div class="field-error">Please enter your name.</div>
+      </div>
+      <div class="form-group" id="afg-email">
+        <label for="a-email">Email *</label>
+        <input type="email" id="a-email" placeholder="you@email.com" />
+        <div class="field-error">Enter a valid email.</div>
+      </div>
+      <div class="form-group" id="afg-prog">
+        <label for="a-prog">Programme *</label>
+        <select id="a-prog">
+          <option value="">— Choose programme —</option>
+          <option>B.Tech Computer Science</option>
+          <option>B.Tech Mechanical</option>
+          <option>B.Tech Civil Engineering</option>
+          <option>B.A. English Literature</option>
+          <option>B.A. Mass Communication</option>
+          <option>BBA General Management</option>
+          <option>B.Com Finance (Hons.)</option>
+          <option>B.Sc. Biotechnology</option>
+          <option>B.Sc. Data Science &amp; AI</option>
+        </select>
+        <div class="field-error">Please select a programme.</div>
+      </div>
+      <div class="form-group" id="afg-year">
+        <label for="a-year">Preferred Intake Year *</label>
+        <select id="a-year">
+          <option value="">— Select year —</option>
+          <option>2025</option>
+          <option>2026</option>
+        </select>
+        <div class="field-error">Please select an intake year.</div>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;margin-top:8px;">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+
+/* ── HAMBURGER ── */
+const burger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+burger.addEventListener('click', ()=>{
+  const open = navLinks.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* ── ANIMATED COUNTERS (Intersection Observer) ── */
+const counters = document.querySelectorAll('.stat-number');
+const counterObs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting || entry.target.dataset.done) return;
+    entry.target.dataset.done = '1';
+    const target = parseInt(entry.target.dataset.target);
+    const suffix = entry.target.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function update(now){
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(eased * target);
+      entry.target.textContent = value.toLocaleString('en-IN') + suffix;
+      if(progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}, { threshold: 0.4 });
+counters.forEach(c => counterObs.observe(c));
+
+/* ── COURSE FILTER ── */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const courseCards = document.querySelectorAll('.course-card');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    courseCards.forEach(card=>{
+      const match = f === 'all' || card.dataset.category === f;
+      if(match){ card.classList.remove('hidden'); }
+      else { card.classList.add('hidden'); }
+    });
+  });
+});
+
+/* ── TABLE SORT ── */
+const table = document.getElementById('fee-table');
+const tbody = table.querySelector('tbody');
+let sortCol = -1, sortDir = 1;
+table.querySelectorAll('th[data-col]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const col = parseInt(th.dataset.col);
+    const type = th.dataset.type;
+    if(sortCol === col){ sortDir *= -1; } else { sortCol = col; sortDir = 1; }
+    table.querySelectorAll('th .sort-icon').forEach(i=>i.textContent='↕');
+    th.querySelector('.sort-icon').textContent = sortDir===1 ? '↑' : '↓';
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    rows.sort((a,b)=>{
+      let av = a.cells[col].textContent.trim();
+      let bv = b.cells[col].textContent.trim();
+      if(type==='number'){
+        av = parseFloat(av.replace(/[^\d.]/g,'')) || 0;
+        bv = parseFloat(bv.replace(/[^\d.]/g,'')) || 0;
+        return (av-bv)*sortDir;
+      }
+      return av.localeCompare(bv)*sortDir;
+    });
+    rows.forEach(r=>tbody.appendChild(r));
+  });
+});
+
+/* ── GALLERY LIGHTBOX ── */
+const galleryItems = document.querySelectorAll('.gallery-item');
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-cap');
+let currentLbIndex = 0;
+const galleryData = Array.from(galleryItems).map(item=>({
+  src: item.querySelector('img').src,
+  alt: item.querySelector('img').alt,
+  cap: item.querySelector('.gallery-caption').textContent.trim()
+}));
+
+function openLightbox(idx){
+  currentLbIndex = idx;
+  lbImg.src = galleryData[idx].src;
+  lbImg.alt = galleryData[idx].alt;
+  lbCap.textContent = galleryData[idx].cap;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+galleryItems.forEach((item,i)=> item.addEventListener('click',()=>openLightbox(i)));
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-prev').addEventListener('click',e=>{ e.stopPropagation(); openLightbox((currentLbIndex - 1 + galleryData.length) % galleryData.length); });
+document.getElementById('lb-next').addEventListener('click',e=>{ e.stopPropagation(); openLightbox((currentLbIndex + 1) % galleryData.length); });
+lightbox.addEventListener('click', e=>{ if(e.target===lightbox) closeLightbox(); });
+document.addEventListener('keydown', e=>{
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') openLightbox((currentLbIndex - 1 + galleryData.length) % galleryData.length);
+  if(e.key==='ArrowRight') openLightbox((currentLbIndex + 1) % galleryData.length);
+});
+
+/* ── MODAL CLOSE ── */
+document.getElementById('applyModal').addEventListener('click', e=>{
+  if(e.target===document.getElementById('applyModal')) document.getElementById('applyModal').classList.remove('open');
+});
+
+/* ── FORM VALIDATION HELPER ── */
+function validateField(groupId, inputEl, check){
+  const grp = document.getElementById(groupId);
+  if(!grp) return true;
+  const valid = check(inputEl.value.trim());
+  grp.classList.toggle('has-error', !valid);
+  return valid;
+}
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+/* Inquiry Form */
+document.getElementById('inquiry-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n = validateField('fg-name', document.getElementById('inq-name'), v=>v.length>1);
+  const em = validateField('fg-email', document.getElementById('inq-email'), isEmail);
+  const p = validateField('fg-prog', document.getElementById('inq-prog'), v=>v!=='');
+  if(n&&em&&p){
+    document.getElementById('inquiry-form').style.display='none';
+    document.getElementById('inquiry-success').style.display='block';
+  }
+});
+
+/* Contact Form */
+document.getElementById('contact-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n = validateField('cfg-name', document.getElementById('c-name'), v=>v.length>1);
+  const em = validateField('cfg-email', document.getElementById('c-email'), isEmail);
+  const s = validateField('cfg-subject', document.getElementById('c-subject'), v=>v.length>2);
+  const m = validateField('cfg-msg', document.getElementById('c-msg'), v=>v.length>5);
+  if(n&&em&&s&&m){
+    document.getElementById('contact-form').style.display='none';
+    document.getElementById('contact-success').style.display='block';
+  }
+});
+
+/* Apply Form */
+document.getElementById('apply-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const n = validateField('afg-name', document.getElementById('a-name'), v=>v.length>1);
+  const em = validateField('afg-email', document.getElementById('a-email'), isEmail);
+  const p = validateField('afg-prog', document.getElementById('a-prog'), v=>v!=='');
+  const y = validateField('afg-year', document.getElementById('a-year'), v=>v!=='');
+  if(n&&em&&p&&y){
+    document.getElementById('apply-form').style.display='none';
+    const s = document.getElementById('apply-success');
+    s.style.display='block';
+  }
+});
+
+})();
+</script>
+</body>
+</html>
